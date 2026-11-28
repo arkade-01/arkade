@@ -141,6 +141,13 @@ export const resume = {
       text: "Presented engaging sessions to onboard 250 attendees to the fundamentals of Web3 and ecosystem opportunities",
     },
   ],
-  /** Slugs from data/projects.ts, linked to their Work pages. */
-  projects: ["prediction-arena", "refuel-bot", "arkpay", "forge", "zakatchain"],
+  /** A slug from data/projects.ts links to its Work page; projects that
+      aren't in Work link straight to their live site. */
+  projects: [
+    { name: "Prediction Arena", type: "Monad", live: "https://prediction-arena-monad.onrender.com" },
+    "refuel-bot",
+    "arkpay",
+    { name: "Forge", type: "Multi-chain API", live: "https://f0rge.vercel.app/" },
+    "zakatchain",
+  ] as (string | { name: string; type: string; live: string })[],
 };

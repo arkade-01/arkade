@@ -32,16 +32,8 @@ export const projects: Project[] = [
     type: "Payments",
     live: "https://ark-pay.vercel.app/",
     role: ROLE,
-    summary: "Payment gateway backend for crypto-to-fiat conversion and settlement.",
-  },
-  {
-    slug: "wayfinder",
-    name: "Wayfinder",
-    type: "NestJS API",
-    live: "https://wayfinder.fun",
-    role: ROLE,
     summary:
-      "NestJS API that aggregates on-chain data to trace wallet identities, bridge activity and exit paths.",
+      "Built a payment gateway backend that handles crypto-to-fiat conversion and transaction settlement. Designed the API layer so merchants can accept crypto and receive fiat reliably, with clear settlement flows.",
   },
   {
     slug: "refuel-bot",
@@ -50,17 +42,17 @@ export const projects: Project[] = [
     live: "https://t.me/RefuelPreciumbot",
     role: ROLE,
     summary:
-      "Telegram bot backend that aggregates cross-chain bridge quotes via API and WebSocket streams.",
+      "Developed a Telegram bot that delivers real-time bridge quotes by aggregating data via API and WebSocket streams. Lets users get fast, accurate cross-chain quotes without manually checking multiple sources.",
     media: { kind: "youtube", id: "W4XeV8I2TH0", vertical: true, title: "Refuel Bot demo" },
   },
   {
-    slug: "prediction-arena",
-    name: "Prediction Arena",
-    type: "Monad",
-    live: "https://prediction-arena-monad.onrender.com",
+    slug: "wayfinder",
+    name: "Wayfinder",
+    type: "NestJS API",
+    live: "https://wayfinder.fun",
     role: ROLE,
-    summary: "Backend for on-chain prediction markets and market resolution on Monad.",
-    media: { kind: "youtube", id: "BYAu4rKq3_I", title: "Prediction Arena demo" },
+    summary:
+      "Created a NestJS API that aggregates on-chain data to trace wallet identities, bridge activity, and exit paths. Gives teams a single endpoint to understand wallet behavior and movement across chains.",
   },
   {
     slug: "zakatchain",
@@ -69,24 +61,7 @@ export const projects: Project[] = [
     live: "https://zakatchain.io",
     role: ROLE,
     summary:
-      "Donation-payments backend for transparent on-chain giving, paired with a full-stack app.",
-  },
-  {
-    slug: "nonamecabal",
-    name: "NoNameCabal",
-    type: "Solana bot",
-    live: "https://t.me/noNameCabalBot",
-    role: ROLE,
-    summary: "Solana trading bot backend for price monitoring and automated trades.",
-  },
-  {
-    slug: "forge",
-    name: "Forge",
-    type: "Multi-chain API",
-    live: "https://f0rge.vercel.app/",
-    role: ROLE,
-    summary:
-      "Multi-chain API for deploying configurable ERC-20/721 tokens, with deployment tracking.",
+      "Developed the donation-payments backend for a full-stack app focused on transparent on-chain giving. Ensures donations are calculated, processed, and recorded clearly end-to-end.",
   },
 ];
 

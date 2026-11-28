@@ -584,17 +584,28 @@ export function CvPage() {
 
       <h2 className="px h-m">Projects</h2>
       <ul className="cv__projects">
-        {r.projects.map((slug) => {
-          const p = getProject(slug);
+        {r.projects.map((item) => {
+          const p = typeof item === "string" ? getProject(item) : item;
           if (!p) return null;
+          const label = (
+            <>
+              <span>
+                <b>{p.name}</b> <span className="c2 small">{p.type}</span>
+              </span>
+              <span aria-hidden="true">&gt;</span>
+            </>
+          );
           return (
-            <li key={slug}>
-              <Link href={`/work/${slug}`} className="row">
-                <span>
-                  <b>{p.name}</b> <span className="c2 small">{p.type}</span>
-                </span>
-                <span aria-hidden="true">&gt;</span>
-              </Link>
+            <li key={p.name}>
+              {typeof item === "string" ? (
+                <Link href={`/work/${item}`} className="row">
+                  {label}
+                </Link>
+              ) : (
+                <a href={item.live} className="row" {...ext}>
+                  {label}
+                </a>
+              )}
             </li>
           );
         })}
