@@ -20,9 +20,9 @@ export const resume = {
     {
       role: "Junior Backend Developer",
       org: "TagoCash",
-      when: "May 2026 – Present",
+      when: "May 2026 – Nov 2026",
       points: [
-        "Build and ship features on a NestJS/Prisma backend for a cross-border digital wallet supporting instant transfers, QR payments, and local cash deposits across US, European, and African payment rails",
+        "Built and shipped features on a NestJS/Prisma backend for a cross-border digital wallet supporting instant transfers, QR payments, and local cash deposits across US, European, and African payment rails",
       ],
     },
     {
@@ -141,6 +141,13 @@ export const resume = {
       text: "Presented engaging sessions to onboard 250 attendees to the fundamentals of Web3 and ecosystem opportunities",
     },
   ],
-  /** Slugs from data/projects.ts, linked to their Work pages. */
-  projects: ["prediction-arena", "refuel-bot", "arkpay", "forge", "zakatchain"],
+  /** A slug from data/projects.ts links to its Work page; projects that
+      aren't in Work link straight to their live site. */
+  projects: [
+    { name: "Prediction Arena", type: "Monad", live: "https://prediction-arena-monad.onrender.com" },
+    "refuel-bot",
+    "arkpay",
+    { name: "Forge", type: "Multi-chain API", live: "https://f0rge.vercel.app/" },
+    "zakatchain",
+  ] as (string | { name: string; type: string; live: string })[],
 };
