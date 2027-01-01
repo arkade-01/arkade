@@ -40,7 +40,7 @@ export const EMAIL = "noabiliaminfirst@gmail.com";
 
 export const elsewhere = [
   { name: "GitHub", url: "https://github.com/arkade-01" },
-  { name: "X", url: "https://x.com/01_arkade" },
+  { name: "X", url: "https://x.com/NoahBiliamin" },
   { name: "LinkedIn", url: "https://www.linkedin.com/in/Noahbiliamin15" },
 ];
 
