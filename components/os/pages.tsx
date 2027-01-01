@@ -87,10 +87,8 @@ export function ProjectPage({ slug }: { slug: string }) {
 
       <Media p={p} />
 
-      <h2 className="px h-m">The problem</h2>
-      <Paras text={p.problem} />
-      <h2 className="px h-m">What I built</h2>
-      <Paras text={p.built} />
+      <Section title="The problem" text={p.problem} />
+      <Section title="What I built" text={p.built} />
 
       <Link href={`/work/${next.slug}`} className="next">
         <span>
@@ -125,17 +123,15 @@ function Media({ p }: { p: Project }) {
       </div>
     );
   }
-  return (
-    <div className="media media--empty">
-      <span>[ screenshot coming soon ]</span>
-    </div>
-  );
+  return null;
 }
 
-function Paras({ text }: { text?: string[] }) {
-  if (!text?.length) return <p className="body dim">Write-up coming soon.</p>;
+/** Renders nothing until the project has text for this section. */
+function Section({ title, text }: { title: string; text?: string[] }) {
+  if (!text?.length) return null;
   return (
     <>
+      <h2 className="px h-m">{title}</h2>
       {text.map((t, i) => (
         <p key={i} className="body">
           {t}
@@ -560,15 +556,17 @@ export function CvPage() {
         ))}
       </ol>
 
-      <h2 className="px h-m">Open-source contributions</h2>
+      <h2 className="px h-m">Developer tools &amp; open source</h2>
       {r.openSource.map((o) => (
         <div key={o.title} className="cv__job">
           <b>{o.title}</b>
           <p className="body">
             {o.text}{" "}
-            <a href={o.link.url} {...ext}>
-              {o.link.label}
-            </a>
+            {o.link && (
+              <a href={o.link.url} {...ext}>
+                {o.link.label}
+              </a>
+            )}
           </p>
         </div>
       ))}
@@ -576,10 +574,10 @@ export function CvPage() {
       <h2 className="px h-m">Hackathon wins</h2>
       <CvEntries items={r.hackathons} />
 
-      <h2 className="px h-m">Education &amp; qualifications</h2>
+      <h2 className="px h-m">Education &amp; publication</h2>
       <CvEntries items={r.education} />
 
-      <h2 className="px h-m">Speaker roles</h2>
+      <h2 className="px h-m">Speaking</h2>
       <CvEntries items={r.speaking.map((s) => ({ name: `${s.name} (${s.when})`, text: s.text }))} />
 
       <h2 className="px h-m">Projects</h2>

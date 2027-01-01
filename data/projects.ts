@@ -27,6 +27,41 @@ const ROLE = "Backend engineering";
 
 export const projects: Project[] = [
   {
+    slug: "solrecovery",
+    name: "solrecovery",
+    type: "On-chain recovery",
+    live: "https://solrecovery.lol",
+    role: "Founder, sole engineer",
+    summary:
+      "A non-custodial tool that finds SOL stranded in Solana token mint accounts and helps its owners withdraw it. 140+ SOL recovered so far.",
+    problem: [
+      "People send SOL to token mint addresses by mistake. For years it sat there above the rent-exempt minimum with no way to move it. Solana's withdraw_excess_lamports instruction (SIMD-0266) made it recoverable, but only if the right key signs.",
+      "That leaves two hard questions for every mint: how much is really recoverable, and who can still sign for it?",
+    ],
+    built: [
+      "A data pipeline that processes large batches of mint addresses, using Dune SQL over Solana account activity to find the ones holding excess SOL.",
+      "A classifier that sorts each mint into three groups: the mint authority is still live, the authority is revoked but the original mint keypair can sign, or the address is a program-derived dead end. It handles cases like mints that are their own authority and bridge-owned addresses, so people aren't promised SOL nobody can move.",
+      "The recovery app, built with Next.js and Redis. It checks a mint's authority, builds the withdrawal and has the owner sign in their own browser. Keys never reach a server, and the payout and fee split settle in one transaction.",
+    ],
+  },
+  {
+    slug: "roomz",
+    name: "Roomz",
+    type: "Real-time platform",
+    live: "https://roomz.vip",
+    role: "Lead backend developer",
+    summary:
+      "The full backend for a creator platform with live raffles, real-time bidding and payments. 42 endpoints, sub-300ms responses, up to 300 concurrent users.",
+    problem: [
+      "In a live raffle or auction, everyone in the room has to see the same state at the same moment. Reading the database on every bid is too slow, and money is moving at the same time.",
+    ],
+    built: [
+      "I designed and built the whole backend in NestJS and MongoDB: 42 REST endpoints across six areas, including wallet login, raffle draws, live bidding, voting and payments in both fiat and crypto.",
+      "Redis pub/sub and in-memory state push raffle and bid events to every connected client, so the current bid is served without a database read each time.",
+      "Query and architecture work cut API response time by 65%. Payments run through Paystack, including handling for refunds that are still pending.",
+    ],
+  },
+  {
     slug: "arkpay",
     name: "ArkPay",
     type: "Payments",

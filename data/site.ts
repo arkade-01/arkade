@@ -49,7 +49,7 @@ export const elsewhere = [
 // ---------------------------------------------------------------------------
 
 export const desktop = {
-  bio: "Backend engineer in Lagos. APIs, real-time bots and payment rails for teams that need it shipped.",
+  bio: "Backend and on-chain data engineer in Lagos. APIs, real-time systems and payment rails for teams that need it shipped.",
   hint: "Open an icon to see a page",
   now: "Now: open for backend & systems projects",
 };
@@ -59,16 +59,17 @@ export const desktop = {
 // ---------------------------------------------------------------------------
 
 export const about = {
-  intro: "Backend engineer in Lagos, building APIs, real-time tools and payment infrastructure.",
+  intro: "Backend engineer in Lagos, building APIs, real-time systems, payment infrastructure and on-chain data tools.",
   paragraphs: [
     "I build the part of the product nobody sees and everybody depends on.",
     "Shipped payment gateways, real-time bots, data pipelines and on-chain tooling. Main stack is NestJS, Python and modern backend tooling, with blockchain integrations when the project needs them.",
+    "I also run solrecovery.lol, a non-custodial tool that has helped people recover 140+ SOL stranded in Solana token mints.",
   ],
   facts: [
     { k: "Based in", v: "Lagos, Nigeria" },
     { k: "Focus", v: "Backend & systems" },
     { k: "Stack", v: "NestJS, Python" },
-    { k: "Also", v: "On-chain integrations" },
+    { k: "Also", v: "On-chain data & integrations" },
     { k: "Replies", v: "On Telegram" },
   ],
 };
@@ -98,7 +99,7 @@ export const steps: Step[] = [
 export const timeline = [
   { y: "2021", t: "Started a BSc in Computer Science at Bowen University." },
   { y: "2025", t: "Graduated, BSc Computer Science." },
-  { y: "2026", t: "Junior Backend Developer at TagoCash (remote, May to November)." },
+  { y: "2026", t: "Launched solrecovery.lol. Junior Backend Developer at TagoCash (remote, May to November)." },
   { y: "Now", t: "Booking new backend and systems projects." },
 ];
 
