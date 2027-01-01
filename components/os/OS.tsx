@@ -11,6 +11,8 @@ import { MusicIcon, PAGE_ICONS, SpeakerIcon, WarningIcon } from "./icons";
 import Window, { type Crumb } from "./Window";
 import { AboutPage, ContactPage, CvPage, JournalPage, PostPage, ProjectPage, ServicesPage, WorkPage } from "./pages";
 import { useSpotifyMusic } from "./useSpotifyMusic";
+import { feedback, feedbackFor } from "./feedback";
+import { setSoundOn } from "./sounds";
 import "./os.css";
 
 const TITLES: Record<PageKey, string> = {
@@ -174,6 +176,8 @@ export default function OS() {
   const resumeOnOpen = useRef(false);
   const [muted, setMuted] = useState(false);
   useEffect(() => setMuted(readMuted()), []);
+  // The speaker turns the UI sounds off along with the music.
+  useEffect(() => setSoundOn(!muted), [muted]);
 
   const openMusic = useCallback(() => {
     setMusicView("open");
@@ -247,19 +251,39 @@ export default function OS() {
       if (power === "off") {
         if (e.metaKey || e.ctrlKey || e.altKey) return;
         e.preventDefault();
+        feedback("boot");
         bootRef.current();
         return;
       }
       if (e.key !== "Escape") return;
       const t = e.target as HTMLElement;
       if (t.closest("input, textarea, select")) return;
-      if (topHref === MUSIC_ID) return closeMusic();
+      if (topHref === MUSIC_ID) {
+        feedback("close");
+        return closeMusic();
+      }
       const top = route.windows.find((w) => w.href === topHref);
-      if (top) close(top);
+      if (top) {
+        feedback("close");
+        close(top);
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [power, route.windows, topHref, close, closeMusic]);
+
+  // Haptics and retro sounds: one listener for every tappable thing on the
+  // desktop, so new links and buttons get feedback without wiring each one.
+  useEffect(() => {
+    const onClick = (e: MouseEvent) => {
+      const el = (e.target as Element | null)?.closest?.("a[href], button, summary, [data-feedback]");
+      if (!el || !el.closest(".scene") || (el as HTMLButtonElement).disabled) return;
+      feedback(feedbackFor(el));
+    };
+    // Capture, so it still fires if a control stops the click from bubbling.
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, []);
 
   // Clock (client only, to keep the server render stable).
   const [clock, setClock] = useState("--:--");
